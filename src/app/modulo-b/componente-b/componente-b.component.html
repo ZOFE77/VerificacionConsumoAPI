@@ -1,4 +1,23 @@
 <div class="componente-b">
-    <h2>Componente B</h2>
-    <p>Este es el contenido del Componente B</p>
+    <h2>{{ titulo }}</h2>
+    
+    <!-- Botón para recargar datos -->
+    <button (click)="obtenerDatos()">Recargar Datos</button>
+    
+    <!-- Mostrar datos de la API -->
+    <div *ngIf="datos.length > 0">
+        <h3>Datos recibidos:</h3>
+        <ul>
+            <li *ngFor="let item of datos">
+                ID: {{ item.id }} - 
+                Nombre: {{ item.nombre }} - 
+                Descripción: {{ item.descripcion }}
+            </li>
+        </ul>
+    </div>
+    
+    <!-- Mensaje de carga -->
+    <div *ngIf="datos.length === 0">
+        Cargando datos...
+    </div>
 </div>
